@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 71 - Rutas HTTP Básicas</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        button { padding: 8px 14px; margin-right: 8px; cursor: pointer; }
+        pre { background: #111827; color: #f9fafb; padding: 14px; border-radius: 8px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Ejercicio 71: Simulación de Rutas HTTP</h1>
+    <button onclick="probarRuta('/')">GET /</button>
+    <button onclick="probarRuta('/servicios')">GET /servicios</button>
+    <button onclick="probarRuta('/otra-ruta')">GET /otra-ruta (404)</button>
+    <pre id="respuesta"></pre>
+
+    <script>
+        function manejarPeticion(req) {
+            if (req.url === "/") {
+                return { status: 200, contentType: "text/plain; charset=utf-8", body: "¡Bienvenida! Estás en la ruta principal (/)." };
+            }
+            if (req.url === "/servicios") {
+                return { status: 200, contentType: "text/plain; charset=utf-8", body: "Servicios disponibles:\n- Desarrollo Web\n- Diseño UI\n- Consultoría" };
+            }
+            return { status: 404, contentType: "text/plain; charset=utf-8", body: `Error 404: La ruta '${req.url}' no existe.` };
+        }
+
+        function probarRuta(url) {
+            const res = manejarPeticion({ url });
+            console.log(res);
+            document.getElementById("respuesta").textContent =
+                `Status: ${res.status}\nContent-Type: ${res.contentType}\n\n${res.body}`;
+        }
+
+        probarRuta("/");
+    </script>
+</body>
+</html>
